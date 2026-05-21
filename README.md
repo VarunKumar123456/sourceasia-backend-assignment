@@ -34,10 +34,14 @@ npm install
 node app.js
 
 📍 Server runs at:
-
 http://localhost:3000
+
+
 📦 API Documentation
+
+
 🔴 Part 1: Rate-Limited API
+
 ✅ POST /request
 
 📥 Request:
@@ -73,6 +77,8 @@ Max 5 requests per user per 1 minute
 Rolling window approach used
 Rejected requests tracked cumulatively
 Returns 429 Too Many Requests when exceeded
+
+
 🟢 Part 2: Product Catalog API
 📦 POST /products
 
@@ -140,11 +146,13 @@ Returns 429 Too Many Requests when exceeded
 curl -X POST http://localhost:3000/request \
 -H "Content-Type: application/json" \
 -d '{"user_id":"test","payload":{}}'
+
 🧠 Design Decisions
 ⚡ Rate Limiting
 Rolling window implementation using timestamps
 Ensures accurate per-minute tracking
 Lightweight and efficient
+
 📦 Data Modeling
 Products stored separately from media
 Media stored as:
@@ -157,6 +165,7 @@ videos[]
 /products API returns only counts
 Avoids loading large media arrays
 Ensures scalability for large datasets
+
 🔒 Validation Rules
 ❌ Empty name or sku rejected
 ❌ Duplicate SKU rejected
@@ -180,8 +189,8 @@ Use PostgreSQL for persistent storage
 Use Redis for distributed rate limiting
 Use CDN (AWS S3 + CloudFront) for media hosting
 Add authentication & authorization
-🎯 Conclusion
 
+🎯 Conclusion
 This project demonstrates:
 
 Strong backend fundamentals
@@ -190,6 +199,6 @@ Performance-aware architecture
 Clean and maintainable code structure
 🙌 Submission
 
-GitHub Repository: <your-link>
+GitHub Repository:https://github.com/VarunKumar123456/sourceasia-backend-assignment
 
 ⭐ Thank you for reviewing my submission!
